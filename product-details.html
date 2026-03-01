@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Product Details</title>
+<style>
+  body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #f9f9f9; }
+  .details-card { width: 450px; background: white; border: 1px solid #ddd; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+  .details-card img { width: 100%; height: 300px; object-fit: contain; border-bottom: 1px solid #eee; margin-bottom: 20px; }
+  .price-row { font-size: 1.5em; margin: 10px 0; }
+  .old-price { text-decoration: line-through; color: #999; font-size: 0.7em; margin-left: 10px; }
+  .discount { color: #e74c3c; font-weight: bold; background: #fdeaea; padding: 5px 10px; border-radius: 5px; display: inline-block; margin-bottom: 10px; }
+  .info { color: #555; margin: 5px 0; font-size: 0.9em; }
+  .btn-group { margin-top: 20px; display: flex; gap: 10px; justify-content: center; }
+  button { padding: 12px 25px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s; }
+  .buy-btn { background: #27ae60; color: white; flex: 2; }
+  .back-btn { background: #eee; color: #333; flex: 1; }
+  button:hover { opacity: 0.8; }
+</style>
+
+<script>
+window.onload = function() {
+  const productJSON = localStorage.getItem('selectedProduct');
+  if (productJSON) {
+    const product = JSON.parse(productJSON);
+    document.getElementById("productImage").src = product.image;
+    document.getElementById("productTitle").innerText = product.title;
+    document.getElementById("productPrice").innerText = product.price;
+    document.getElementById("productOldPrice").innerText = product.oldPrice;
+    document.getElementById("productDiscount").innerText = "Save " + product.discount;
+    document.getElementById("productRating").innerText = "Rating: ⭐ " + product.rating;
+    document.getElementById("productSold").innerText = "Sold: " + product.sold + " units";
+    document.getElementById("productWholesale").innerText = "Wholesale: " + product.wholesale;
+  } else {
+    document.querySelector(".details-card").innerHTML = "<h2>No product selected.</h2><p><a href='index.html'>Return to Shop</a></p>";
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="details-card">
+  <img id="productImage" src="">
+  <h2 id="productTitle"></h2>
+  <div class="discount" id="productDiscount"></div>
+  <div class="price-row">
+    <span id="productPrice" style="color:#27ae60;"></span>
+    <span class="old-price" id="productOldPrice"></span>
+  </div>
+  <p class="info" id="productRating"></p>
+  <p class="info" id="productSold"></p>
+  <p class="info" id="productWholesale" style="font-style: italic;"></p>
+  <div class="btn-group">
+    <button class="back-btn" onclick="window.history.back()">Back</button>
+    <button class="buy-btn" onclick="alert('Purchase Successful!')">Buy Now</button>
+  </div>
+</div>
+
+</body>
+</html>
